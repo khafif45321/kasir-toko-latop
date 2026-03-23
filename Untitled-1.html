@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Toko Laptop</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .produk, .keranjang {
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            display: inline-block;
+            width: 220px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 8px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 2px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 70%;
+            background: white;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .hapus {
+            background: red;
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Kasir Toko Laptop</h1>
+</header>
+
+<section class="produk">
+    <h2>Daftar Produk</h2>
+
+    <div class="card">
+        <h3>Acer Aspire</h3>
+        <p>Rp 5000000</p>
+        <button onclick="tambah('Acer Aspire', 5000000)">Tambah</button>
+    </div>
+
+    <div class="card">
+        <h3>Asus VivoBook</h3>
+        <p>Rp 6000000</p>
+        <button onclick="tambah('Asus VivoBook', 6000000)">Tambah</button>
+    </div>
+
+    <div class="card">
+        <h3>Lenovo IdeaPad</h3>
+        <p>Rp 5500000</p>
+        <button onclick="tambah('Lenovo IdeaPad', 5500000)">Tambah</button>
+    </div>
+
+</section>
+
+<section class="keranjang">
+    <h2>Keranjang Belanja</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Produk</th>
+                <th>Harga</th>
+                <th>Jumlah</th>
+                <th>Subtotal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="keranjang-list"></tbody>
+    </table>
+
+    <h3>Total Harga: Rp <span id="total">0</span></h3>
+</section>
+
+<footer>
+    <p>© 2026 Kasir Toko Laptop</p>
+</footer>
+
+<script>
+    let keranjang = [];
+    
+    function tambah(nama, harga) {
+        let item = keranjang.find(p => p.nama === nama);
+        if(item) {
+            item.jumlah++;
+        } else {
+            keranjang.push({nama: nama, harga: harga, jumlah: 1});
+        }
+        tampilkanKeranjang();
+    }
+
+    function hapus(index) {
+        keranjang.splice(index, 1);
+        tampilkanKeranjang();
+    }
+
+    function tampilkanKeranjang() {
+        let tabel = document.getElementById("keranjang-list");
+        tabel.innerHTML = "";
+        let total = 0;
+
+        keranjang.forEach((item, index) => {
+            let subtotal = item.harga * item.jumlah;
+            total += subtotal;
+
+            tabel.innerHTML += `
+                <tr>
+                    <td>${item.nama}</td>
+                    <td>Rp ${item.harga}</td>
+                    <td>${item.jumlah}</td>
+                    <td>Rp ${subtotal}</td>
+                    <td><button class="hapus" onclick="hapus(${index})">Hapus</button></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("total").innerText = total;
+    }
+</script>
+
+</body>
+</html>
